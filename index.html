@@ -213,4 +213,452 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      
+      background: rgba(15, 23, 42, 0.7);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .hud-score {
+      color: var(--gold);
+    }
+
+    /* CLUE BOX */
+    .clue-box {
+      background: rgba(30, 41, 59, 0.95);
+      border: 2px solid #334155;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .clue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .clue-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    .btn-voice {
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .clue-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f8fafc;
+      margin: 4px 0 0;
+    }
+
+    /* ARENA & POKEBALL */
+    .arena {
+      position: relative;
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 8px 0;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+      border-radius: 14px;
+    }
+
+    .pokemon-sprite {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.6));
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s;
+    }
+
+    .pokemon-sprite.caught {
+      transform: scale(0) rotate(360deg);
+      opacity: 0;
+    }
+
+    .pokemon-sprite.shake-wrong {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      50% { transform: translateX(10px); }
+      75% { transform: translateX(-6px); }
+    }
+
+    /* POKEBALL ANIMATION */
+    .pokeball {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #ef4444 0%, #ef4444 46%, #1e293b 46%, #1e293b 54%, #ffffff 54%, #ffffff 100%);
+      border: 3px solid #0f172a;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.6);
+      display: none;
+      z-index: 10;
+    }
+
+    .pokeball::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .pokeball.throw {
+      display: block;
+      animation: throwBall 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .pokeball.wobble {
+      display: block;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: wobbleBall 0.8s ease-in-out;
+    }
+
+    @keyframes throwBall {
+      0% {
+        bottom: -20px;
+        left: 15%;
+        transform: scale(1.3) rotate(0deg);
+      }
+      50% {
+        bottom: 65%;
+        left: 45%;
+        transform: scale(0.9) rotate(360deg);
+      }
+      100% {
+        bottom: 42%;
+        left: 50%;
+        transform: translateX(-50%) scale(0.85) rotate(720deg);
+      }
+    }
+
+    @keyframes wobbleBall {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      25% { transform: translate(-50%, -50%) rotate(-22deg); }
+      50% { transform: translate(-50%, -50%) rotate(22deg); }
+      75% { transform: translate(-50%, -50%) rotate(-12deg); }
+    }
+
+    /* CHOICES GRID */
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: #334155;
+      color: #ffffff;
+      border: 2px solid #475569;
+      border-bottom: 4px solid #1e293b;
+      border-radius: 14px;
+      padding: 13px 8px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-btn.correct {
+      background: #16a34a;
+      border-color: #4ade80;
+      border-bottom-color: #14532d;
+    }
+
+    .choice-btn.wrong {
+      background: #dc2626;
+      border-color: #f87171;
+      border-bottom-color: #7f1d1d;
+      opacity: 0.85;
+    }
+
+    /* FEEDBACK BAR */
+    .feedback-bar {
+      min-height: 48px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feedback-msg {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.25;
+      flex: 1;
+    }
+
+    .btn-next {
+      background: var(--gold);
+      color: #0f172a;
+      border: none;
+      border-bottom: 3px solid #a16207;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 900;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: none;
+      white-space: nowrap;
+    }
+
+    /* END SCREEN */
+    .end-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 100%;
+      gap: 12px;
+      padding: 6px 0;
+    }
+
+    .badge-showcase {
+      width: 112px;
+      height: 112px;
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .badge-showcase svg {
+      width: 88px;
+      height: 88px;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.6));
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    .rank-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 0;
+    }
+
+    .final-score {
+      font-size: 1.8rem;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .badges-strip {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 8px;
+      border-radius: 12px;
+    }
+
+    .mini-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0.25;
+      filter: grayscale(100%);
+      transition: all 0.3s;
+    }
+
+    .mini-badge.unlocked {
+      opacity: 1;
+      filter: none;
+      transform: scale(1.08);
+    }
+
+    .mini-badge svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .end-comment {
+      font-size: 0.98rem;
+      color: #cbd5e1;
+      margin: 2px 0 8px;
+      line-height: 1.35;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+<div class="pokedex">
+  <div class="top-bar">
+    <div class="lens-group">
+      <div class="big-lens"></div>
+      <div class="small-leds">
+        <div class="led r"></div>
+        <div class="led y"></div>
+        <div class="led g"></div>
+      </div>
+    </div>
+    <button id="soundBtn" class="sound-toggle" type="button">🔊 Son : ON</button>
+  </div>
+
+  <div class="screen-frame">
+    <div class="screen">
+
+      <!-- ÉCRAN D'ACCUEIL -->
+      <div id="startScreen" class="start-screen">
+        <span class="title-badge">Édition Spéciale Kanto • 151 Pokémon</span>
+        <h1>Le Défi Pokédex de Jules</h1>
+        <div class="starter-trio">
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png" alt="Bulbizarre" />
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png" alt="Salamèche" />
+          <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/7.png" alt="Carapuce" />
+        </div>
+        <p class="start-desc">
+          Écoute ou lis l'indice, reconnais le Pokémon parmi les 151 de Kanto et lance ta Poké Ball pour gagner les 8 Badges de la Ligue Indigo !
+        </p>
+        <button id="startBtn" class="btn-primary" type="button">C'est parti !</button>
+      </div>
+
+      <!-- ÉCRAN DE JEU -->
+      <div id="gameScreen" class="hidden" style="display:flex; flex-direction:column; justify-content:space-between; height:100%;">
+        <div>
+          <div class="hud">
+            <span id="questionCounter">Pokémon 1 / 10</span>
+            <span id="scoreDisplay" class="hud-score">0 pts</span>
+          </div>
+
+          <div class="clue-box">
+            <div class="clue-header">
+              <span id="typeTag" class="clue-tag">Indice Pokédex</span>
+              <button id="speakBtn" class="btn-voice" type="button">🔊 Écouter</button>
+            </div>
+            <p id="clueText" class="clue-text">Chargement...</p>
+          </div>
+        </div>
+
+        <div class="arena">
+          <img id="pokemonImg" class="pokemon-sprite" src="" alt="Pokémon mystère" />
+          <div id="pokeball" class="pokeball"></div>
+        </div>
+
+        <div>
+          <div id="choicesGrid" class="choices"></div>
+          <div class="feedback-bar">
+            <div id="feedbackMsg" class="feedback-msg"></div>
+            <button id="nextBtn" class="btn-next" type="button">Suivant ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ÉCRAN DE FIN -->
+      <div id="endScreen" class="end-screen">
+        <span class="title-badge">Défi Terminé !</span>
+        <div id="badgeShowcase" class="badge-showcase"></div>
+        <h2 id="rankTitle" class="rank-title">Badge Roche</h2>
+        <p id="finalScore" class="final-score">0 / 100 points</p>
+        <div id="badgesStrip" class="badges-strip"></div>
+        <p id="endComment" class="end-comment"></p>
+        <button id="replayBtn" class="btn-primary" type="button">Rejouer</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Base complète des 151 Pokémon de Kanto (Numéro, Nom français, Indice adapté à un enfant de 5 ans et demi)
+  const KANTO_POKEMON = [
+    { id: 1, name: "Bulbizarre", clue: "Il a une grosse graine verte plantée sur son dos." },
+    { id: 2, name: "Herbizarre", clue: "Le bourgeon sur son dos commence à s'ouvrir en fleur rose." },
+    { id: 3, name: "Florizarre", clue: "Il porte une immense fleur ouverte sur son dos." },
+    { id: 4, name: "Salamèche", clue: "Une flamme brûle au bout de sa queue." },
+    { id: 5, name: "Reptincel", clue: "Ce dinosaure rouge a des griffes pointues et une flamme sur la queue." },
+    { id: 6, name: "Dracaufeu", clue: "Il ressemble à un grand dragon orange qui crache du feu." },
+    { id: 7, name: "Carapuce", clue: "C'est une petite tortue bleue qui crache de l'eau." },
+    { id: 8, name: "Carabaffe", clue: "Cette tortue bleue a des oreilles et une queue en forme de vagues." },
+    { id: 9, name: "Tortank", clue: "Il a deux gros canons à eau qui sortent de sa carapace." },
+    { id: 10, name: "Chenipan", clue: "C'est une petite chenille verte avec une antenne rouge." },
+    { id: 11, name: "Chrysacier", clue: "Il est tout dur comme un croissant vert avant de devenir papillon." },
+    { id: 12, name: "Papilusion", clue: "C'est un joli papillon avec de grandes ailes blanches." },
+    { id: 13, name: "Aspicot", clue: "C'est un petit ver orange avec un dard pointu sur la tête." },
+    { id: 14, name: "Coconfort", clue: "C'est un cocon jaune accroché aux arbres." },
+    { id: 15, name: "Dardargnan", clue: "Il ressemble à une grosse guêpe avec deux dards aux bras." },
+    { id: 16, name: "Roucool", clue: "C'est un petit oiseau marron et beige très gentil." },
+    { id: 17, name: "Roucoups", clue: "Cet oiseau a une belle crête rose sur la tête." },
+    { id: 18, name: "Roucarnage", clue: "C'est un grand oiseau majestueux avec de longues plumes jaunes et rouges." },
+    { id: 19, name: "Rattata", clue: "C'est une petite souris violette avec de grandes dents." },
+    { id: 20, name: "Rattatac", clue: "Ce gros rongeur marron a de longues moustaches et de grandes dents." },
+    { id: 21, name: "Piafabec", clue: "C'est un petit oiseau grincheux aux ailes rouges." },
+    { id: 22, name: "Rapasdepic", clue: "C'est un grand oiseau au long bec pointu et au cou hérissé." },
+    { id: 23, name: "Abo", clue: "C'est un serpent violet qui s'enroule sur lui-même." },
+    { id: 24, name: "Arbok", clue: "C'est un grand cobra violet avec un dessin sur le ventre." },
+    { id: 25, name: "Pikachu", clue: "Il est jaune avec des joues rouges et lance des éclairs !" },
+    { id: 26, name: "Raichu", clue: "C'est l'évolution orange de Pikachu avec une queue en éclair." },
+    { id: 27, name: "Sabelette", clue: "Il ressemble à un petit tatou jaune qui vit dans le sable." },
+    { id: 28, name: "Sablaireau", clue: "Il a de longues griffes et de gros piquants marron sur le dos." },
+    { id: 29, name: "Nidoran♀", clue: "C'est un petit Pokémon bleu clair avec de grandes oreilles." },
+    { id: 30, name: "Nidorina", clue: "Elle est bleue avec des piquants sur le dos." },
+    { id: 31, name: "Nidoqueen", clue: "C'est une grande créature bleue très forte avec une armure." },
+    { id: 32, name: "Nidoran♂", clue: "C'est un petit Pokémon violet avec une corne sur le front." },
+    { id: 33, name: "Nidorino", clue: "Il est violet, hérissé de piquants et possède une grande corne." },
+    { id: 34, name: "Nidoking", clue: "C'est un monstre violet puissant avec une longue queue et une corne." },
+    { id: 35, name: "Mélofée", clue: "C'est une petite boule rose toute mignonne qui adore la lune." },
+    { id: 36, name: "Mélodelfe", clue: "Il est rose avec de grandes oreilles pointues et de petites ailes dans le dos." },
+    { id: 37, name: "Goupix", clue: "C'est un petit renard orange avec six queues bouclées." },
+    { id: 38, name: "Feunard", clue: "C'est un magnifique renard doré avec neuf grandes queues." },
+    { id: 39, name: "Rondoudou", clue: "Il est tout rond, rose, avec de grands yeux bleus et chante une berceuse." },
+    { id: 40, name: "Grodoudou", clue: "Il ressemble à un grand lapin rose tout doux avec un ventre blanc." },
+    { id: 41, name: "Nosferapti", clue: "C'est une chauve-souris bleue sans yeux qui vole dans les grottes." },
+    { id: 42, name: "Nosferalto", clue: "C'est une chauve-souris bleue avec une bouche immense." },
+    { id: 43, name: "Mystherbe", clue: "Il ressemble à une petite boule bleue avec des feuilles sur la tête." },
+    { id: 44, name: "Ortide", clue: "Il a une fleur rouge sur la tête et laisse couler un peu de bave." },
+    { id: 45, name: "Rafflesia", clue: "Il porte une énorme fleur rouge à pois blancs sur sa tête." },
+    { id: 46, name: "Paras", clue: "C'est un petit crabe orange avec deux champignons sur le dos." },
+    { id: 47, name: "Parasect", clue: "Un champignon géant recouvre tout le dos de cet insecte." },
+    { id: 48, name: "Mimitoss", clue: "C'est une
